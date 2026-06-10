@@ -1,0 +1,538 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* ─── ROOT VARIABLES (runtime / CSS-only usage) ──────────────────────── */
+
+:root {
+  --background: var(--color-midnight);
+  --foreground: var(--color-foreground);
+}
+
+/* ─── BASE RESET ───────────────────────────────────────────────────────── */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(
+    circle at top right,
+    var(--color-slate-atmosphere),
+    var(--color-midnight) 55%,
+    var(--color-midnight-deep)
+  );
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ─── SCROLL BEHAVIOR ──────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 105%;
+  }
+}
+
+/* ─── FOCUS VISIBLE ────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-focus);
+  outline-offset: 2px;
+}
+
+/* ─── SELECTION ────────────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-accent-surface);
+  color: var(--color-foreground);
+}
+
+/* ─── TYPOGRAPHY UTILITIES ─────────────────────────────────────────────── */
+
+@utility text-display {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: var(--text-display--font-weight);
+}
+
+@utility text-hero {
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  font-weight: var(--text-hero--font-weight);
+}
+
+@utility text-title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+}
+
+@utility text-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg--line-height);
+}
+
+@utility text-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+@utility text-body-sm {
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+}
+
+@utility text-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+
+@utility text-metric-xl {
+  font-size: var(--text-metric-xl);
+  line-height: var(--text-metric-xl--line-height);
+  font-weight: var(--text-metric-xl--font-weight);
+}
+
+@utility text-metric-lg {
+  font-size: var(--text-metric-lg);
+  line-height: var(--text-metric-lg--line-height);
+  font-weight: var(--text-metric-lg--font-weight);
+}
+
+@utility text-metric {
+  font-size: var(--text-metric);
+  line-height: var(--text-metric--line-height);
+  font-weight: var(--text-metric--font-weight);
+}
+
+@utility tracking-label-wide {
+  letter-spacing: var(--tracking-label-wide);
+}
+
+@utility tracking-label {
+  letter-spacing: var(--tracking-label);
+}
+
+@utility tracking-label-tight {
+  letter-spacing: var(--tracking-label-tight);
+}
+
+/* ─── MOTION UTILITIES ─────────────────────────────────────────────────── */
+
+@utility transition-operational {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-operational);
+}
+
+@utility transition-fast {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-operational);
+}
+
+@utility transition-panel {
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-panel);
+  transition-timing-function: var(--ease-enter);
+}
+
+@utility hover-lift {
+  transition: transform var(--duration-normal) var(--ease-operational);
+
+  &:hover {
+    transform: scale(1.01);
+  }
+}
+
+@utility hover-lift-subtle {
+  transition: transform var(--duration-normal) var(--ease-operational);
+
+  &:hover {
+    transform: scale(1.005);
+  }
+}
+
+/* ─── ATMOSPHERIC BACKGROUND ───────────────────────────────────────────── */
+
+@utility bg-atmosphere {
+  background: radial-gradient(
+    circle at top right,
+    var(--color-slate-atmosphere),
+    var(--color-midnight) 55%,
+    var(--color-midnight-deep)
+  );
+}
+
+@utility bg-atmosphere-accent {
+  background-image:
+    radial-gradient(circle at top, rgb(6 182 212 / 0.16), transparent 30%),
+    radial-gradient(circle at bottom right, rgb(59 130 246 / 0.14), transparent 35%);
+}
+
+@utility bg-grid-subtle {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.04;
+}
+
+/* ─── LAYOUT MATHEMATICS ───────────────────────────────────────────────── */
+
+.layout-shell {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-midnight);
+  color: var(--color-foreground);
+  padding: var(--spacing-3);
+}
+
+.min-h-workspace {
+  min-height: calc(100vh - var(--height-mobile-nav) - env(safe-area-inset-bottom));
+}
+
+.layout-container-dashboard,
+.layout-container-workflow,
+.layout-container-reading {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.layout-container-dashboard {
+  max-width: var(--width-dashboard);
+}
+
+.layout-container-workflow {
+  max-width: var(--width-workflow);
+}
+
+.layout-container-reading {
+  max-width: var(--width-reading);
+}
+
+.layout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+.layout-stack-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.layout-prose {
+  max-width: var(--width-reading);
+}
+
+.layout-sidebar-offset-expanded,
+.layout-sidebar-offset-collapsed {
+  margin-left: 0;
+}
+
+@media (min-width: 640px) {
+  .layout-shell {
+    padding-inline: var(--spacing-4);
+  }
+}
+
+@media (min-width: 768px) {
+  .layout-shell {
+    padding: var(--spacing-6);
+  }
+
+  .min-h-workspace {
+    min-height: 100vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout-sidebar-offset-expanded {
+    margin-left: var(--width-sidebar, 18.125rem);
+  }
+
+  .layout-sidebar-offset-collapsed {
+    margin-left: var(--width-sidebar-collapsed, 4.5rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout-shell {
+    padding-inline: var(--spacing-8);
+  }
+
+  .layout-stack {
+    gap: var(--spacing-6);
+  }
+
+  .layout-stack-section {
+    gap: var(--spacing-4);
+  }
+}
+
+.global-nav-trigger {
+  z-index: 130;
+}
+
+.global-nav-backdrop {
+  z-index: 120;
+}
+
+.global-nav-panel {
+  z-index: 140;
+}
+
+.command-palette-surface {
+  background: rgb(15 23 42 / 0.94);
+  box-shadow: 0 28px 96px rgb(0 0 0 / 0.72);
+}
+
+.sidebar-rail {
+  overflow: hidden;
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--duration-normal) var(--ease-operational);
+  will-change: width;
+}
+
+.sidebar-rail-content {
+  transition: padding 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── NAVIGATION MOTION ────────────────────────────────────────────────── */
+
+@utility transition-nav {
+  transition-property: width, margin, opacity, transform;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility transition-nav-panel {
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-enter);
+}
+
+@utility nav-enter {
+  animation: nav-enter var(--duration-slow) var(--ease-enter) forwards;
+}
+
+@utility nav-exit {
+  animation: nav-exit var(--duration-fast) var(--ease-exit) forwards;
+}
+
+@keyframes nav-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes nav-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* ─── LIVE INFRASTRUCTURE MOTION ───────────────────────────────────────── */
+
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes live-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@utility animate-live-pulse {
+  animation: live-pulse 2.4s var(--ease-operational) infinite;
+}
+
+@utility animate-live-ring {
+  animation: live-ring 2.4s var(--ease-operational) infinite;
+}
+
+/* ─── FORM MOTION ──────────────────────────────────────────────────────── */
+
+@keyframes form-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility form-step-enter {
+  animation: form-step-enter var(--duration-normal) var(--ease-enter) forwards;
+}
+
+/* ─── ANALYTICS MOTION ─────────────────────────────────────────────────── */
+
+@keyframes chart-draw {
+  from {
+    stroke-dashoffset: 1000;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes metric-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-chart-draw {
+  stroke-dasharray: 1000;
+  animation: chart-draw var(--duration-chart-draw) var(--ease-enter) forwards;
+}
+
+@utility animate-metric-enter {
+  animation: metric-enter var(--duration-metric-enter) var(--ease-enter) forwards;
+}
+
+@utility gap-analytics-gap {
+  gap: var(--spacing-analytics-gap);
+}
+
+@utility gap-analytics-gap-lg {
+  gap: var(--spacing-analytics-gap-lg);
+}
+
+@utility space-y-analytics-section {
+  & > :not(:last-child) {
+    margin-bottom: var(--spacing-analytics-section);
+  }
+}
+
+@utility h-chart-sm {
+  height: var(--height-chart-sm);
+}
+
+@utility h-chart-md {
+  height: var(--height-chart-md);
+}
+
+@utility h-chart-lg {
+  height: var(--height-chart-lg);
+}
+
+/* ─── MOBILE & TOUCH ───────────────────────────────────────────────────── */
+
+@utility transition-touch {
+  transition: transform var(--duration-touch) var(--ease-operational),
+    opacity var(--duration-touch) var(--ease-operational),
+    background-color var(--duration-fast) var(--ease-operational);
+}
+
+@utility min-h-touch {
+  min-height: var(--size-touch-target);
+}
+
+@utility min-w-touch {
+  min-width: var(--size-touch-target);
+}
+
+@utility size-touch {
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+}
+
+@utility safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes mobile-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-drawer-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility mobile-drawer-enter {
+  animation: mobile-drawer-enter var(--duration-normal) var(--ease-enter) forwards;
+}
+
+@media (min-width: 768px) {
+  .mobile-drawer-enter {
+    animation: nav-enter var(--duration-normal) var(--ease-enter) forwards;
+  }
+}
+
+@utility mobile-drawer-backdrop {
+  animation: mobile-drawer-backdrop var(--duration-fast) var(--ease-enter) forwards;
+}

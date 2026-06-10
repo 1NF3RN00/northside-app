@@ -1,0 +1,253 @@
+/**
+ * NORTHSIDE INTELLIGENCE — DESIGN TOKENS
+ *
+ * Purpose: Centralized visual operating system for the entire ecosystem.
+ * Related: docs/UI/Implementation/TOKENS-REFERENCE.md
+ *
+ * All components, pages, and layouts must reference these tokens.
+ * Never use arbitrary values outside this system.
+ */
+
+@theme {
+  /* ─── COLOR — ATMOSPHERE ─────────────────────────────────────────────── */
+
+  --color-midnight: #020617;
+  --color-midnight-deep: #000000;
+  --color-slate-atmosphere: #0f172a;
+  --color-charcoal: #18181b;
+  --color-graphite: #27272a;
+  --color-titanium: #3f3f46;
+  --color-foreground: #ffffff;
+  --color-muted: #a1a1aa;
+  --color-muted-subtle: #71717a;
+  --color-muted-quiet: #52525b;
+
+  /* Accent — electric blue, restrained usage */
+  --color-accent: #22d3ee;
+  --color-accent-bright: #06b6d4;
+  --color-accent-deep: #0891b2;
+  --color-accent-muted: #67e8f9;
+  --color-accent-glow: rgb(34 211 238 / 0.35);
+  --color-accent-surface: rgb(34 211 238 / 0.1);
+  --color-accent-border: rgb(34 211 238 / 0.2);
+  --color-accent-focus: rgb(34 211 238 / 0.4);
+
+  /* Semantic */
+  --color-destructive: #ef4444;
+  --color-destructive-surface: rgb(239 68 68 / 0.1);
+  --color-destructive-border: rgb(239 68 68 / 0.3);
+  --color-success: #22c55e;
+  --color-success-surface: rgb(34 197 94 / 0.2);
+  --color-warning: #eab308;
+  --color-warning-surface: rgb(234 179 8 / 0.2);
+
+  /* Surface opacity tiers — glass hierarchy */
+  --color-glass-subtle: rgb(255 255 255 / 0.03);
+  --color-glass-soft: rgb(255 255 255 / 0.04);
+  --color-glass-medium: rgb(255 255 255 / 0.05);
+  --color-glass-strong: rgb(255 255 255 / 0.08);
+  --color-glass-border: rgb(255 255 255 / 0.1);
+  --color-glass-border-accent: rgb(34 211 238 / 0.1);
+  --color-overlay-dark: rgb(0 0 0 / 0.3);
+  --color-overlay-darker: rgb(0 0 0 / 0.4);
+  --color-overlay-nav: rgb(0 0 0 / 0.6);
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────────────────────────── */
+
+  --font-sans: var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 6rem;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.06em;
+  --text-display--font-weight: 900;
+
+  --text-hero: 2.5rem;
+  --text-hero--line-height: 1.05;
+  --text-hero--font-weight: 900;
+
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.2;
+  --text-title--font-weight: 700;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  --text-metric-xl: 3.75rem;
+  --text-metric-xl--line-height: 1;
+  --text-metric-xl--font-weight: 900;
+  --text-metric-lg: 2.25rem;
+  --text-metric-lg--line-height: 1;
+  --text-metric-lg--font-weight: 900;
+  --text-metric: 1.875rem;
+  --text-metric--line-height: 1;
+  --text-metric--font-weight: 900;
+
+  --tracking-label-wide: 0.45em;
+  --tracking-label: 0.3em;
+  --tracking-label-tight: 0.2em;
+  --tracking-tight: -0.06em;
+
+  /* ─── SPACING ────────────────────────────────────────────────────────── */
+
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+
+  /* Layout-specific spacing */
+  --spacing-panel: 1.5rem;
+  --spacing-panel-lg: 2rem;
+  --spacing-section: 3rem;
+  --spacing-section-lg: 4rem;
+  --spacing-nav-item: 1rem;
+  --spacing-input-y: 1.25rem;
+  --spacing-input-x: 1.25rem;
+
+  /* ─── BORDER RADIUS ──────────────────────────────────────────────────── */
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-panel: 1.875rem;
+  --radius-card: 2.25rem;
+  --radius-hero: 2.5rem;
+  --radius-full: 9999px;
+
+  /* ─── SHADOWS ────────────────────────────────────────────────────────── */
+
+  --shadow-subtle: 0 4px 24px rgb(0 0 0 / 0.25);
+  --shadow-panel: 0 20px 120px rgb(0 0 0 / 0.55);
+  --shadow-elevated: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+  --shadow-accent: 0 10px 60px var(--color-accent-glow);
+  --shadow-accent-soft: 0 0 40px rgb(34 211 238 / 0.1);
+  --shadow-nav: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  /* ─── BLUR ───────────────────────────────────────────────────────────── */
+
+  --blur-glass-sm: 4px;
+  --blur-glass: 24px;
+  --blur-glass-lg: 40px;
+  --blur-atmospheric-sm: 100px;
+  --blur-atmospheric: 120px;
+  --blur-atmospheric-md: 140px;
+  --blur-atmospheric-lg: 160px;
+  --blur-atmospheric-xl: 180px;
+
+  /* ─── MOTION ─────────────────────────────────────────────────────────── */
+
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-panel: 700ms;
+
+  --ease-operational: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ─── Z-INDEX ────────────────────────────────────────────────────────── */
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 40;
+  --z-nav: 50;
+  --z-overlay: 100;
+  --z-modal: 110;
+  --z-toast: 120;
+
+  /* ─── COMPONENT SIZES ────────────────────────────────────────────────── */
+
+  --size-nav-trigger: 3.5rem;
+  --size-icon-button: 2.5rem;
+  --size-icon-button-lg: 3.5rem;
+
+  --width-nav-dropdown: 17.5rem;
+  --width-sidebar: 18.125rem;
+  --width-sidebar-collapsed: 4.5rem;
+  --width-command-nav: 24rem;
+
+  /* Layout mathematics — docs/UI/Documentation/LAYOUT-MATHEMATICS.md */
+  --width-dashboard: 100rem;
+  --width-workflow: 68.75rem;
+  --width-reading: 53.125rem;
+
+  --z-nav-backdrop: 90;
+  --z-nav-command: 105;
+  --z-sidebar: 50;
+  --z-mobile-nav: 80;
+
+  /* ─── DASHBOARD GRID ─────────────────────────────────────────────────── */
+
+  --spacing-dashboard-section: 1.25rem;
+  --spacing-dashboard-gap: 1rem;
+  --spacing-dashboard-gap-lg: 1.25rem;
+
+  /* ─── CARD SYSTEM ────────────────────────────────────────────────────── */
+
+  --spacing-card-gap: 1rem;
+  --spacing-card-gap-lg: 1.25rem;
+  --spacing-card-inner: 1rem;
+
+  /* ─── FORM SYSTEM ────────────────────────────────────────────────────── */
+
+  --spacing-form-gap: 1.25rem;
+  --spacing-form-gap-lg: 1.5rem;
+  --spacing-form-section: 2rem;
+  --spacing-form-field: 0.75rem;
+
+  --height-input-md: 3.25rem;
+  --height-input-sm: 2.75rem;
+  --height-dropdown-max: 16rem;
+
+  --z-command-palette: 115;
+
+  --width-settings-sidebar: 14rem;
+  --width-command-palette: 36rem;
+
+  /* ─── AI SYSTEM ──────────────────────────────────────────────────────── */
+
+  --spacing-ai-gap: 1.25rem;
+  --spacing-ai-section: 2rem;
+  --height-ai-chat: 24rem;
+
+  /* ─── ANALYTICS SYSTEM ───────────────────────────────────────────────── */
+
+  --spacing-analytics-gap: 1.25rem;
+  --spacing-analytics-gap-lg: 1.5rem;
+  --spacing-analytics-section: 2rem;
+
+  --height-chart-sm: 2rem;
+  --height-chart-md: 7.5rem;
+  --height-chart-lg: 12rem;
+
+  --color-chart-line: var(--color-accent);
+  --color-chart-fill: rgb(34 211 238 / 0.08);
+  --color-chart-grid: rgb(255 255 255 / 0.06);
+
+  --duration-chart-draw: 800ms;
+  --duration-metric-enter: 400ms;
+
+  /* ─── MOBILE SYSTEM ──────────────────────────────────────────────────── */
+
+  --size-touch-target: 2.75rem;
+  --spacing-mobile-gap: 1rem;
+  --spacing-mobile-section: 1.5rem;
+  --height-mobile-nav: 4.5rem;
+  --duration-touch: 150ms;
+}
